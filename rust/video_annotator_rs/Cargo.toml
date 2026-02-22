@@ -1,0 +1,11 @@
+[package]
+name = "video_annotator_rs"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+anyhow = "1.0"
+clap = { version = "4.5", features = ["derive"] }
+opencv = { version = "0.96", default-features = false, features = ["clang-runtime", "imgproc", "videoio", "imgcodecs"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"

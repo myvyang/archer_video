@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "archer-video"
+version = "0.1.0"
+description = "Archery video decomposition, alignment, and skeleton diff visualization"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "numpy>=1.24",
+  "opencv-python>=4.9",
+  "mediapipe>=0.10",
+  "matplotlib>=3.8",
+  "PyYAML>=6.0",
+  "Pillow>=10.0",
+]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[project.scripts]
+archer-video = "archer_video.cli:main"
+archer-video-web = "archer_video.web_service:main"

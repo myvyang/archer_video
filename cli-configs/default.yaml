@@ -1,0 +1,59 @@
+input:
+  video_path: "1.mp4"
+  frame_stride: 1   # 保持输出视频帧率与原视频一致
+  max_frames:
+
+output:
+  output_dir: "outputs"
+  run_name: "archery_analysis"
+  keep_latest_only: true
+  write_annotated_video: true
+  write_release_keyframes: true
+  annotated_video_name: "annotated_video.mp4"
+  release_keyframes_dir: "release_keyframes"
+  annotation_backend: "python"      # python / rust
+  rust_annotator_bin:               # 例如 rust/video_annotator_rs/target/release/video_annotator_rs
+
+analysis:
+  draw_hand: "auto"                # right / left / auto
+  min_release_gap_sec: 0.8
+  pre_release_window_sec: 2.0
+  follow_through_sec: 0.7
+  release_speed_quantile: 0.9
+  anchor_distance_quantile: 0.35
+  anchor_speed_quantile: 0.5
+  min_anchor_frames: 5
+  reference_shot: "median"         # first / median
+
+  # Pose extraction (MediaPipe Tasks)
+  min_detection_confidence: 0.5
+  min_tracking_confidence: 0.5
+  pose_inference_fps: 4.0           # 姿态识别频率：每秒仅识别 4 帧，其余帧做插值+平滑
+  pose_smoothing_alpha: 0.5          # 越大越平滑，范围 [0,1)
+  pose_smoothing_max_jump: 0.08      # 每帧最大允许位移（归一化坐标）
+  pose_freeze_visibility_threshold: 0.12
+  pose_freeze_min_keypoint_ratio: 0.35
+  pose_plausibility_jump_factor: 1.8
+  signal_smooth_window: 7
+  use_torso_anchor_proxy: true       # true: 不依赖脸部锚点
+  release_motion_energy_enabled: true
+  release_motion_weight: 0.2
+  release_score_quantile: 0.9
+  motion_roi_radius_norm: 0.055
+  motion_smooth_window: 5
+  bow_string_detect_fps: 4.0        # 弓/弦检测频率（每秒），低于视频帧率时做短时保持补齐
+  pose_model_path:                    # 留空则自动下载模型
+  pose_model_url:                     # 留空使用内置默认 URL
+  high_precision_refine: true
+  refine_margin: 0.35
+  refine_visibility_threshold: 0.15
+  refine_scales: [1.0, 1.25]
+
+  # VLM refinement through current Sub2API relay (will consume API quota)
+  vlm_refine_enabled: false
+  vlm_confidence_threshold: 0.6
+  vlm_timeout_sec: 90
+  vlm_model:
+  vlm_max_candidates: 30
+  manual_stage_labels_path: "docs/manual_stage_labels_1mp4.yaml"
+  manual_stage_match_ratio_threshold: 0.5

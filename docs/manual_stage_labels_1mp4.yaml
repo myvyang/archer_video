@@ -1,0 +1,41 @@
+video: 1.mp4
+created_at: 2026-02-22
+source: user_provided_reference_points
+reference_fps: 28.99398325409181
+notes:
+  - 该文件记录用户人工确认的阶段时间点，用于阶段识别回归核对。
+  - time_sec 为视频时间（秒），start/end 均为包含端点语义。
+  - frame_index 使用 round(time_sec * reference_fps) 计算。
+
+labels:
+  - id: ref_001
+    stage: 预备
+    start_sec: 21.0
+    end_sec: 21.0
+    start_frame: 609
+    end_frame: 609
+    text: "0:21 是预备"
+
+  - id: ref_002
+    stage: 起弓
+    start_sec: 23.0
+    end_sec: 24.0
+    start_frame: 667
+    end_frame: 696
+    text: "0:23-0:24 是起弓"
+
+  - id: ref_003
+    stage: 预备
+    start_sec: 43.0
+    end_sec: 43.0
+    start_frame: 1247
+    end_frame: 1247
+    text: "0:43 是预备"
+
+  - id: ref_004
+    stage: 起弓
+    start_sec: 45.0
+    end_sec: 46.0
+    start_frame: 1305
+    end_frame: 1334
+    text: "0:45-0:46 是起弓"
